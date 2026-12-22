@@ -18,5 +18,6 @@ endmodule
 old = ("+", ("*", "a", "b"), ("*", "a", "c"))
 new = ("*", "a", ("+", "b", "c"))
 
-print(make_module("old", old))
-print(make_module("new", new))
+if __name__ == "__main__":
+    print(make_module("old", old))
+    print(make_module("new", new))
