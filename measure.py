@@ -8,7 +8,7 @@ def measure(f):
 
     # run Yosys on it and keep what it prints
     command = "read_verilog temp.v; synth_xilinx -flatten -nodsp -top top; stat"
-    result = subprocess.run(["yosys", "-p", command], capture_output=True, text=True)
+    result = subprocess.run(["yosys", "-p", command], capture_output=True, text=True, check=True)
 
     # keep only the last parts list and add up LUTs to get a total
     report = result.stdout.split("Printing statistics")[-1]
@@ -24,3 +24,4 @@ if __name__ == "__main__":
     print("a*b:", measure(("*", "a", "b")))
     print("old:", measure(old))
     print("new:", measure(new))
+    print("a<<1:", measure(("<<", "a", "1")))

@@ -11,6 +11,8 @@ def letters(f):
     if isinstance(f, str):
         return {f}
     op, left, right = f
+    if op == "<<":
+        return letters(left)
     return letters(left) | letters(right)  # combines the two sets
 
 def make_module(name, f, width = None):
