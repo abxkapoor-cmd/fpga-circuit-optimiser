@@ -29,4 +29,3 @@ if __name__ == "__main__":
     from translate import old, new
     print("old guess:", cost(old))
     print("new guess:", cost(new))
-    print(make_module("shift", ("<<", "a", "1")))
