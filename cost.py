@@ -1,4 +1,4 @@
-from translate import old, new
+
 
 def bits(f):                    # how wide is this answer?
     if isinstance(f, str):
@@ -22,5 +22,6 @@ def cost(f):                    # the whole formula
     return part_cost(op, bits(left), bits(right)) + cost(left) + cost(right)
 
 if __name__ == "__main__":
+    from translate import old, new
     print("old guess:", cost(old))
     print("new guess:", cost(new))

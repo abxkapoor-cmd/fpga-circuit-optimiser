@@ -1,10 +1,11 @@
+from cost import bits
 
 # Turns formula(f) into text 
 def to_verilog(f):  
     if isinstance(f, str):    # is formula only text?
         return f
     op, left, right = f       # formula is by default written with operation first, then left and right
-    return f"({to_verilog(left)} {op} {to_verilog(right)})"  ## formula is returned as left , op , right 
+    return f"({to_verilog(left)} {op} {to_verilog(right)})"  # formula is returned as left , op , right 
 
 def letters(f):
     if isinstance(f, str):
@@ -12,7 +13,7 @@ def letters(f):
     op, left, right = f
     return letters(left) | letters(right)  # combines the two sets
 
-def make_module(name, f):
+def make_module(name, f, width = None):
     if width is None:
         width = bits(f)
     
