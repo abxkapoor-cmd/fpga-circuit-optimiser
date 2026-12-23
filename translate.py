@@ -6,10 +6,20 @@ def to_verilog(f):
     op, left, right = f       # formula is by default written with operation first, then left and right
     return f"({to_verilog(left)} {op} {to_verilog(right)})"  ## formula is returned as left , op , right 
 
+def letters(f):
+    if isinstance(f, str):
+        return {f}
+    op, left, right = f
+    return letters(left) | letters(right)  # combines the two sets
+
 def make_module(name, f):
+    if width is None:
+        width = bits(f)
+    
+    inputs = ", ".join(sorted(letters(f)))
     return f"""module {name}(
-  input  [7:0]  a, b, c,
-  output [16:0] y
+  input  [7:0]  {inputs},
+  output [{width - 1}:0] y
 );
   assign y = {to_verilog(f)};
 endmodule
